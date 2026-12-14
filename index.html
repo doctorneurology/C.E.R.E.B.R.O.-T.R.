@@ -534,4 +534,326 @@
 
           const hasMin = slider.min !== "" && !Number.isNaN(parseFloat(slider.min));
           const hasMax = slider.max !== "" && !Number.isNaN(parseFloat(slider.max));
-          const minVal = hasMin
+          const minVal = hasMin ? parseFloat(slider.min) : -Infinity;
+          const maxVal = hasMax ? parseFloat(slider.max) : Infinity;
+
+          if (hasMin) numInput.min = slider.min;
+          if (hasMax) numInput.max = slider.max;
+          numInput.step = slider.step && slider.step !== "any" ? slider.step : "any";
+          numInput.value = slider.value;
+
+          numInput.style.width = "84px";
+          numInput.style.marginLeft = "8px";
+          numInput.style.padding = "4px 6px";
+          numInput.style.border = "1px solid #888";
+          numInput.style.borderRadius = "6px";
+          numInput.style.fontWeight = "600";
+          numInput.style.background = "#ffffff";
+          numInput.style.color = "#111111";
+          numInput.style.transition = "border-color 0.2s ease, box-shadow 0.2s ease";
+
+          slider.addEventListener("input", () => {
+            if (document.activeElement !== numInput) {
+              numInput.value = slider.value;
+            }
+          });
+
+          function syncToSimulation(finalVal) {
+            slider.value = finalVal;
+            slider.dispatchEvent(new Event("input", { bubbles: true }));
+            slider.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+
+          function handleTyping() {
+            const rawStr = String(numInput.value).replace(",", ".").trim();
+            if (rawStr === "" || rawStr === "-" || rawStr === "." || rawStr === "-.") {
+              return;
+            }
+
+            const parsed = parseFloat(rawStr);
+            if (Number.isNaN(parsed)) {
+              return;
+            }
+
+            if (parsed >= minVal && parsed <= maxVal) {
+              syncToSimulation(parsed);
+            }
+          }
+
+          function handleConfirm() {
+            const rawStr = String(numInput.value).replace(",", ".").trim();
+
+            if (rawStr === "" || rawStr === "-" || rawStr === "." || rawStr === "-.") {
+              numInput.value = String(slider.value);
+              return;
+            }
+
+            const parsed = parseFloat(rawStr);
+            if (Number.isNaN(parsed)) {
+              numInput.value = String(slider.value);
+              return;
+            }
+
+            if (parsed < minVal) {
+              numInput.value = String(minVal);
+              triggerInvalidAnimation(numInput);
+              syncToSimulation(minVal);
+              return;
+            }
+
+            if (parsed > maxVal) {
+              numInput.value = String(maxVal);
+              triggerInvalidAnimation(numInput);
+              syncToSimulation(maxVal);
+              return;
+            }
+
+            numInput.value = String(parsed);
+            syncToSimulation(parsed);
+          }
+
+          numInput.addEventListener("input", handleTyping);
+          numInput.addEventListener("change", handleConfirm);
+          numInput.addEventListener("blur", handleConfirm);
+
+          slider.insertAdjacentElement("afterend", numInput);
+        });
+      }
+
+      const TR_EXACT = {
+        "V1.0 PACS-ADJUDICATED EDITION": "SÜRÜM 1.0 · PACS DOĞRULAMALI BASKI",
+        "ECASS / Heidelberg Verified": "ECASS / Heidelberg Kriterleriyle Doğrulanmış",
+        "Blind-Review Academic Release": "Kör Hakemli Akademik Sürüm",
+        "Comprehensive Evaluation of Risk for Edema and Bleeding in Reperfused Outcomes":
+          "Reperfüzyon Tedavisi Uygulanan Olgularda Serebral Ödem ve İntrakraniyal Kanama Riskinin Kapsamlı Değerlendirmesi",
+        "Counterfactual De-Escalation Engine":
+          "Karşı-Olgusal Tedavi Azaltma (De-Eskalasyon) Motoru",
+        "Guides treatment de-escalation (Bridging vs. Direct MT) at T0 admission (Multicenter n=2,861).":
+          "T0 yatış aşamasında reperfüzyon stratejisinin azaltılmasında (Köprüleme Tedavisine karşı Doğrudan MT [Mekanik Trombektomi]) klinik karar desteği sağlar (Çok merkezli n=2.861).",
+        "Admission T0 Parameters": "T0 Yatış Parametreleri",
+        "Age (Years)": "Yaş (Yıl)",
+        "Admission NIHSS": "Yatış NIHSS (Ulusal Sağlık Enstitüleri İnme Ölçeği) Skoru",
+        "Early Ischemic Core Volume (T0 Non-Contrast CT)":
+          "Erken İskemik Kor Hacmi (T0 Kontrastsız BT)",
+        "Small (<5 cm³)": "Küçük (<5 cm³)",
+        "Medium (5-15 cm³)": "Orta (5-15 cm³)",
+        "Large (>15 cm³)": "Geniş (>15 cm³)",
+        "Small (<0.5 cm³)": "Küçük (<0.5 cm³)",
+        "Medium (0.5-1.5 cm³)": "Orta (0.5-1.5 cm³)",
+        "Large (>1.5 cm³)": "Geniş (>1.5 cm³)",
+        "Admission Blood Glucose (mg/dL)": "Yatış Kan Glukozu (mg/dL)",
+        "Baseline BUN/Albumin Ratio (BAR_T0)":
+          "Bazal BUN/Albümin Oranı (BAR_T0 [Kan Üre Azotu / Albümin Oranı])",
+        "Admission Consciousness": "Yatış Bilinç Durumu",
+        "Alert / Confused": "Açık / Konfüze",
+        "Somnolent": "Somnolan",
+        "Stupor / Coma": "Stupor / Koma",
+        "Vascular Territory": "Vasküler Saha",
+        "Anterior (ICA / MCA)":
+          "Anterior Sirkülasyon (İKA / OKA [İç Karotis Arter / Orta Serebral Arter])",
+        "Posterior (Vertebrobasilar)": "Posterior Sirkülasyon (Vertebrobaziler)",
+        "Leukoaraiosis (PVH)":
+          "Lökoarayozis (PVH [Periventriküler Hipertansite])",
+        "Atrial Fibrillation": "Atriyal Fibrilasyon",
+        "Hypertension": "Hipertansiyon",
+        "Diabetes Mellitus": "Diyabetes Mellitus",
+        "Evaluating Phenotype...": "Fenotip Değerlendiriliyor...",
+        "Personalized Reperfusion Strategy": "Kişiselleştirilmiş Reperfüzyon Stratejisi",
+        "Adjust admission parameters on the left to simulate PACS-verified sICH and malignant edema risks across 4 treatment modalities.":
+          "Dört farklı reperfüzyon modalitesinde PACS doğrulamalı Gerçek sICH (Semptomatik İntrakraniyal Kanama) ve malign ödem risklerini simüle etmek için sol paneldeki T0 yatış parametrelerini düzenleyin.",
+        "Counterfactual Reperfusion Scenarios": "Karşı-Olgusal Reperfüzyon Senaryoları",
+        "PACS-adjudicated True sICH (ECASS PH1/PH2 + Deterioration) & Malignant Edema (Midline Shift)":
+          "PACS Doğrulamalı Gerçek sICH (Semptomatik İntrakraniyal Kanama · ECASS PH1/PH2 + Nörolojik Kötüleşme) ve Malign Ödem (Orta Hat Şifti)",
+        "1. Conservative Management": "1. Konservatif İzlem",
+        "No Reperfusion": "Reperfüzyon Uygulanmayan",
+        "2. IV tPA Alone":
+          "2. Tek Başına İV tPA (İntravenöz Doku Plazminojen Aktivatörü)",
+        "Systemic Lysis": "Sistemik Tromboliz",
+        "3. Direct Thrombectomy (MT)":
+          "3. Doğrudan Mekanik Trombektomi (MT [Mekanik Trombektomi])",
+        "tPA-Sparing EVT":
+          "İV tPA'sız (İntravenöz Doku Plazminojen Aktivatörü İçermeyen) Endovasküler Tedavi",
+        "4. Bridging (IV tPA + MT)":
+          "4. Köprüleme Tedavisi (İV tPA [İntravenöz Doku Plazminojen Aktivatörü] + MT [Mekanik Trombektomi])",
+        "Combined Therapy": "Kombine Reperfüzyon Tedavisi",
+        "True sICH Risk":
+          "Gerçek sICH (Semptomatik İntrakraniyal Kanama) Riski",
+        "Malignant Edema / Shift": "Malign Ödem / Orta Hat Şifti",
+        "RED ALERT PHENOTYPE: HIGH PARENCHYMAL HEMATOMA (PH-2) HAZARD":
+          "KIRMIZI UYARI FENOTİPİ: YÜKSEK PARANKİMAL HEMATOM (PH-2 [Yüksek Parankimal Hematom, Evre 2]) RİSKİ",
+        "De-escalate Bridging -> Consider Direct MT or Neuroprotection":
+          "Köprüleme Tedavisinden Vazgeçin / Azaltın → Doğrudan MT (Mekanik Trombektomi) veya Nöroproteksiyonu Değerlendirin",
+        "De-escalate Bridging → Consider Direct MT or Neuroprotection":
+          "Köprüleme Tedavisinden Vazgeçin / Azaltın → Doğrudan MT (Mekanik Trombektomi) veya Nöroproteksiyonu Değerlendirin",
+        "GREEN ZONE PHENOTYPE: FAVORABLE TISSUE BIOLOGY (NPV > 99%)":
+          "YEŞİL BÖLGE FENOTİPİ: UYGUN DOKU BİYOLOJİSİ (NPD [Negatif Prediktif Değer] > %99)",
+        "Safe for Standard Reperfusion (IV tPA / Bridging Eligible)":
+          "Standart Reperfüzyon İçin Uygun (İV tPA [İntravenöz Doku Plazminojen Aktivatörü] / Köprüleme Tedavisine Aday)",
+        "INTERMEDIATE VULNERABILITY: DE-ESCALATION CANDIDATE":
+          "ORTA DÜZEY KIRILGANLIK: TEDAVİ AZALTMA (DE-ESKALASYON) ADAYI",
+        "Direct Thrombectomy Preferred Over Combined Bridging":
+          "Kombine Köprüleme Yerine Doğrudan Mekanik Trombektomi (MT [Mekanik Trombektomi]) Tercih Edilir",
+        "EXT. AUC (TRUE SICH)":
+          "DIŞ AUC (Eğri Altındaki Alan · GERÇEK sICH [Semptomatik İntrakraniyal Kanama])",
+        "EXT. AUC (EDEMA)":
+          "DIŞ AUC (Eğri Altındaki Alan · MALİGN ÖDEM)",
+        "CAUSAL E-VALUE": "NEDENSEL E-DEĞERİ",
+        "IN-SILICO RRR":
+          "İN-SİLİKO RRR (Göreceli Risk Azalması)",
+        "Physiologically-Constrained ML & Counterfactual Stroke Decision Support System":
+          "Fizyolojik Kısıtlı Makine Öğrenmesi ve Karşı-Olgusal İnme Karar Destek Sistemi",
+        "PACS-Adjudicated ECASS/Heidelberg Endpoints (n=2,861). TRIPOD+AI & PROBAST Compliant Investigational Tool.":
+          "PACS Doğrulamalı ECASS/Heidelberg Sonlanımları (n=2.861). TRIPOD+AI ve PROBAST Uyumlu Araştırma Amaçlı Klinik Araç."
+      };
+
+      function translateDynamicMedicalText(text) {
+        let out = text;
+
+        out = out.replace(
+          /\(Any HT:\s*([^)]+)\)/gi,
+          "(Herhangi HT [Hemorajik Transformasyon]: $1)"
+        );
+
+        out = out.replace(
+          /Adding IV tPA prior to thrombectomy \(Bridging\) doubles the predicted True sICH risk \(([^)]+)\) and elevates Malignant Edema risk to ([^.]+)\.\s*Bypass systemic thrombolysis and proceed to Direct Thrombectomy if target vessel is accessible, with early neurosurgical standby\.?/i,
+          "Mekanik trombektomi (MT [Mekanik Trombektomi]) öncesi İV tPA (İntravenöz Doku Plazminojen Aktivatörü) uygulanması (Köprüleme tedavisi), öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riskini yaklaşık iki katına çıkarır ($1) ve Malign Ödem riskini $2 düzeyine yükseltir. Hedef damara endovasküler erişim uygunsa sistemik trombolizi atlayarak Doğrudan MT (Mekanik Trombektomi) uygulamasına geçilmesi ve erken nöroşirürji desteğinin hazır bulundurulması önerilir."
+        );
+
+        out = out.replace(
+          /Preserved blood-brain barrier integrity\.\s*Predicted True sICH remains low across all modalities \(([^)]+)\)\.\s*High probability of functional recovery \(([^)]+)\) with minimal iatrogenic bleeding hazard\.?/i,
+          "Kan-beyin bariyeri bütünlüğü korunmuştur. Öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riski tüm tedavi modalitelerinde düşüktür ($1). İyatrojenik kanama riski minimal düzeyde olup fonksiyonel bağımsızlık olasılığı ($2) yüksektir."
+        );
+
+        out = out.replace(
+          /Predicted True sICH is ([^\s]+) under Bridging therapy but drops to ([^\s]+) with Direct MT alone\.\s*If endovascular suite is immediately available, tPA-sparing Direct MT minimizes hemorrhagic transformation while preserving recanalization benefit\.?/i,
+          "Öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riski Köprüleme tedavisinde $1 iken tek başına Doğrudan MT (Mekanik Trombektomi) ile $2 düzeyine inmektedir. Anjiyografi/endovasküler ünite hızla hazırsa, rekanalizasyon kazanımını korurken hemorajik transformasyonu en aza indirmek için İV tPA'sız (İntravenöz Doku Plazminojen Aktivatörü İçermeyen) Doğrudan MT tercih edilebilir."
+        );
+
+        out = out.replace(/\bvs\.\s*Direct MT\b/gi, "Doğrudan MT (Mekanik Trombektomi) uygulamasına kıyasla");
+        out = out.replace(/\bwith Direct MT alone\b/gi, "tek başına Doğrudan MT (Mekanik Trombektomi) ile");
+        out = out.replace(/\bwith Direct MT\b/gi, "Doğrudan MT (Mekanik Trombektomi) ile");
+
+        out = out.replace(
+          /EXT\.\s*AUC\s*\(TRUE\s*SICH\)/gi,
+          "DIŞ AUC (Eğri Altındaki Alan · GERÇEK sICH [Semptomatik İntrakraniyal Kanama])"
+        );
+        out = out.replace(
+          /EXT\.\s*AUC\s*\(EDEMA\)/gi,
+          "DIŞ AUC (Eğri Altındaki Alan · MALİGN ÖDEM)"
+        );
+        out = out.replace(/CAUSAL\s*E-VALUE/gi, "NEDENSEL E-DEĞERİ");
+        out = out.replace(
+          /IN-SILICO\s*RRR/gi,
+          "İN-SİLİKO RRR (Göreceli Risk Azalması)"
+        );
+
+        return out;
+      }
+
+      const originalTexts = new Map();
+      let currentLang = localStorage.getItem("cerebro_lang") || "tr";
+      let isApplying = false;
+
+      function applyLanguage(lang) {
+        if (isApplying) return;
+        isApplying = true;
+
+        try {
+          currentLang = lang;
+          localStorage.setItem("cerebro_lang", lang);
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (!node.nodeValue) continue;
+            const parentEl = node.parentElement;
+            if (!parentEl) continue;
+
+            const tag = parentEl.tagName;
+            if (tag === "SCRIPT" || tag === "STYLE") continue;
+            if (parentEl.type === "number" || node === langBtn.firstChild) continue;
+
+            const trimmed = node.nodeValue.trim();
+            if (!trimmed) continue;
+
+            if (!originalTexts.has(node)) {
+              originalTexts.set(node, node.nodeValue);
+            }
+
+            const baseText = originalTexts.get(node);
+            const baseTrimmed = baseText.trim();
+
+            if (lang === "tr") {
+              let updated = baseText;
+
+              if (TR_EXACT[baseTrimmed]) {
+                updated = baseText.replace(baseTrimmed, TR_EXACT[baseTrimmed]);
+              } else {
+                for (const [enKey, trVal] of Object.entries(TR_EXACT)) {
+                  if (updated.includes(enKey)) {
+                    updated = updated.split(enKey).join(trVal);
+                  }
+                }
+              }
+
+              updated = translateDynamicMedicalText(updated);
+              if (node.nodeValue !== updated) {
+                node.nodeValue = updated;
+              }
+            } else {
+              if (node.nodeValue !== baseText) {
+                node.nodeValue = baseText;
+              }
+            }
+          }
+
+          if (langBtn) {
+            const targetLabel = lang === "tr" ? "Dil: TR (EN)" : "Lang: EN (TR)";
+            if (langBtn.textContent !== targetLabel) {
+              langBtn.textContent = targetLabel;
+            }
+          }
+        } finally {
+          isApplying = false;
+        }
+      }
+
+      const langBtn = document.createElement("button");
+      langBtn.type = "button";
+      langBtn.style.position = "fixed";
+      langBtn.style.top = "12px";
+      langBtn.style.right = "12px";
+      langBtn.style.zIndex = "9999";
+      langBtn.style.padding = "6px 10px";
+      langBtn.style.borderRadius = "8px";
+      langBtn.style.border = "1px solid #666";
+      langBtn.style.background = "#111827";
+      langBtn.style.color = "#ffffff";
+      langBtn.style.fontSize = "12px";
+      langBtn.style.fontWeight = "700";
+      langBtn.style.cursor = "pointer";
+
+      langBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "tr" ? "en" : "tr");
+      });
+
+      document.body.appendChild(langBtn);
+      attachNumberInputs();
+      applyLanguage(currentLang);
+
+      const observer = new MutationObserver(() => {
+        if (!isApplying) {
+          attachNumberInputs();
+          applyLanguage(currentLang);
+        }
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    })();
+    </script>
+</body>
+</html>
