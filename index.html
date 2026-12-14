@@ -620,6 +620,8 @@
         });
       }
 
+      // Korunacak ifadeler: "Counterfactual Reperfusion Scenarios",
+      // "Conservative Management", "No Reperfusion", "True sICH Risk"
       const TR_EXACT = {
         "V1.0 PACS-ADJUDICATED EDITION": "SÜRÜM 1.0 · PACS DOĞRULAMALI BASKI",
         "ECASS / Heidelberg Verified": "ECASS / Heidelberg Kriterleriyle Doğrulanmış",
@@ -627,12 +629,12 @@
         "Comprehensive Evaluation of Risk for Edema and Bleeding in Reperfused Outcomes":
           "Reperfüzyon Tedavisi Uygulanan Olgularda Serebral Ödem ve İntrakraniyal Kanama Riskinin Kapsamlı Değerlendirmesi",
         "Counterfactual De-Escalation Engine":
-          "Karşı-Olgusal Tedavi Azaltma (De-Eskalasyon) Motoru",
+          "Karşı-Olgusal Tedavi Azaltma Motoru",
         "Guides treatment de-escalation (Bridging vs. Direct MT) at T0 admission (Multicenter n=2,861).":
           "T0 yatış aşamasında reperfüzyon stratejisinin azaltılmasında (Köprüleme Tedavisine karşı Doğrudan MT [Mekanik Trombektomi]) klinik karar desteği sağlar (Çok merkezli n=2.861).",
         "Admission T0 Parameters": "T0 Yatış Parametreleri",
         "Age (Years)": "Yaş (Yıl)",
-        "Admission NIHSS": "Yatış NIHSS (Ulusal Sağlık Enstitüleri İnme Ölçeği) Skoru",
+        "Admission NIHSS": "Yatış NIHSS Skoru",
         "Early Ischemic Core Volume (T0 Non-Contrast CT)":
           "Erken İskemik Kor Hacmi (T0 Kontrastsız BT)",
         "Small (<5 cm³)": "Küçük (<5 cm³)",
@@ -643,63 +645,59 @@
         "Large (>1.5 cm³)": "Geniş (>1.5 cm³)",
         "Admission Blood Glucose (mg/dL)": "Yatış Kan Glukozu (mg/dL)",
         "Baseline BUN/Albumin Ratio (BAR_T0)":
-          "Bazal BUN/Albümin Oranı (BAR_T0 [Kan Üre Azotu / Albümin Oranı])",
+          "Bazal BUN/Albümin Oranı (BAR_T0)",
         "Admission Consciousness": "Yatış Bilinç Durumu",
         "Alert / Confused": "Açık / Konfüze",
         "Somnolent": "Somnolan",
         "Stupor / Coma": "Stupor / Koma",
         "Vascular Territory": "Vasküler Saha",
         "Anterior (ICA / MCA)":
-          "Anterior Sirkülasyon (İKA / OKA [İç Karotis Arter / Orta Serebral Arter])",
+          "Anterior Sirkülasyon (İKA / OKA)",
         "Posterior (Vertebrobasilar)": "Posterior Sirkülasyon (Vertebrobaziler)",
         "Leukoaraiosis (PVH)":
-          "Lökoarayozis (PVH [Periventriküler Hipertansite])",
+          "Lökoarayozis (PVH [Periventriküler Hiperintensite])",
         "Atrial Fibrillation": "Atriyal Fibrilasyon",
         "Hypertension": "Hipertansiyon",
         "Diabetes Mellitus": "Diyabetes Mellitus",
         "Evaluating Phenotype...": "Fenotip Değerlendiriliyor...",
         "Personalized Reperfusion Strategy": "Kişiselleştirilmiş Reperfüzyon Stratejisi",
         "Adjust admission parameters on the left to simulate PACS-verified sICH and malignant edema risks across 4 treatment modalities.":
-          "Dört farklı reperfüzyon modalitesinde PACS doğrulamalı Gerçek sICH (Semptomatik İntrakraniyal Kanama) ve malign ödem risklerini simüle etmek için sol paneldeki T0 yatış parametrelerini düzenleyin.",
-        "Counterfactual Reperfusion Scenarios": "Karşı-Olgusal Reperfüzyon Senaryoları",
+          "Dört farklı reperfüzyon modalitesinde PACS doğrulamalı sICH (Semptomatik İntrakraniyal Kanama) ve malign ödem risklerini simüle etmek için sol paneldeki T0 yatış parametrelerini düzenleyin.",
         "PACS-adjudicated True sICH (ECASS PH1/PH2 + Deterioration) & Malignant Edema (Midline Shift)":
-          "PACS Doğrulamalı Gerçek sICH (Semptomatik İntrakraniyal Kanama · ECASS PH1/PH2 + Nörolojik Kötüleşme) ve Malign Ödem (Orta Hat Şifti)",
+          "PACS Doğrulamalı True sICH (Semptomatik İntrakraniyal Kanama · ECASS PH1/PH2 + Nörolojik Kötüleşme) ve Malign Ödem (Orta Hat Şifti)",
         "1. Conservative Management": "1. Konservatif İzlem",
-        "No Reperfusion": "Reperfüzyon Uygulanmayan",
         "2. IV tPA Alone":
           "2. Tek Başına İV tPA (İntravenöz Doku Plazminojen Aktivatörü)",
         "Systemic Lysis": "Sistemik Tromboliz",
         "3. Direct Thrombectomy (MT)":
-          "3. Doğrudan Mekanik Trombektomi (MT [Mekanik Trombektomi])",
+          "3. Doğrudan Mekanik Trombektomi (MT)",
         "tPA-Sparing EVT":
-          "İV tPA'sız (İntravenöz Doku Plazminojen Aktivatörü İçermeyen) Endovasküler Tedavi",
+          "İV tPA'sız Endovasküler Tedavi",
         "4. Bridging (IV tPA + MT)":
-          "4. Köprüleme Tedavisi (İV tPA [İntravenöz Doku Plazminojen Aktivatörü] + MT [Mekanik Trombektomi])",
+          "4. Köprüleme Tedavisi (İV tPA + MT)",
         "Combined Therapy": "Kombine Reperfüzyon Tedavisi",
-        "True sICH Risk":
-          "Gerçek sICH (Semptomatik İntrakraniyal Kanama) Riski",
         "Malignant Edema / Shift": "Malign Ödem / Orta Hat Şifti",
         "RED ALERT PHENOTYPE: HIGH PARENCHYMAL HEMATOMA (PH-2) HAZARD":
           "KIRMIZI UYARI FENOTİPİ: YÜKSEK PARANKİMAL HEMATOM (PH-2 [Yüksek Parankimal Hematom, Evre 2]) RİSKİ",
         "De-escalate Bridging -> Consider Direct MT or Neuroprotection":
-          "Köprüleme Tedavisinden Vazgeçin / Azaltın → Doğrudan MT (Mekanik Trombektomi) veya Nöroproteksiyonu Değerlendirin",
+          "Köprüleme Tedavisini Azaltın / Atlayın → Doğrudan MT veya Nöroproteksiyonu Değerlendirin",
         "De-escalate Bridging → Consider Direct MT or Neuroprotection":
-          "Köprüleme Tedavisinden Vazgeçin / Azaltın → Doğrudan MT (Mekanik Trombektomi) veya Nöroproteksiyonu Değerlendirin",
+          "Köprüleme Tedavisini Azaltın / Atlayın → Doğrudan MT veya Nöroproteksiyonu Değerlendirin",
         "GREEN ZONE PHENOTYPE: FAVORABLE TISSUE BIOLOGY (NPV > 99%)":
           "YEŞİL BÖLGE FENOTİPİ: UYGUN DOKU BİYOLOJİSİ (NPD [Negatif Prediktif Değer] > %99)",
         "Safe for Standard Reperfusion (IV tPA / Bridging Eligible)":
-          "Standart Reperfüzyon İçin Uygun (İV tPA [İntravenöz Doku Plazminojen Aktivatörü] / Köprüleme Tedavisine Aday)",
+          "Standart Reperfüzyon İçin Uygun (İV tPA / Köprüleme Tedavisine Aday)",
         "INTERMEDIATE VULNERABILITY: DE-ESCALATION CANDIDATE":
-          "ORTA DÜZEY KIRILGANLIK: TEDAVİ AZALTMA (DE-ESKALASYON) ADAYI",
+          "ORTA DÜZEY KIRILGANLIK: TEDAVİ AZALTMA ADAYI",
         "Direct Thrombectomy Preferred Over Combined Bridging":
-          "Kombine Köprüleme Yerine Doğrudan Mekanik Trombektomi (MT [Mekanik Trombektomi]) Tercih Edilir",
+          "Kombine Köprüleme Yerine Doğrudan Mekanik Trombektomi Tercih Edilir",
         "EXT. AUC (TRUE SICH)":
-          "DIŞ AUC (Eğri Altındaki Alan · GERÇEK sICH [Semptomatik İntrakraniyal Kanama])",
+          "DIŞ AUC · TRUE sICH (Semptomatik İntrakraniyal Kanama)",
         "EXT. AUC (EDEMA)":
-          "DIŞ AUC (Eğri Altındaki Alan · MALİGN ÖDEM)",
+          "DIŞ AUC · MALİGN ÖDEM",
         "CAUSAL E-VALUE": "NEDENSEL E-DEĞERİ",
         "IN-SILICO RRR":
-          "İN-SİLİKO RRR (Göreceli Risk Azalması)",
+          "İN-SİLİKO RRR",
         "Physiologically-Constrained ML & Counterfactual Stroke Decision Support System":
           "Fizyolojik Kısıtlı Makine Öğrenmesi ve Karşı-Olgusal İnme Karar Destek Sistemi",
         "PACS-Adjudicated ECASS/Heidelberg Endpoints (n=2,861). TRIPOD+AI & PROBAST Compliant Investigational Tool.":
@@ -715,59 +713,52 @@
         );
 
         out = out.replace(
-          /Adding IV tPA prior to thrombectomy \(Bridging\) doubles the predicted True sICH risk \(([^)]+)\) and elevates Malignant Edema risk to ([^.]+)\./i,
-          "Mekanik trombektomi (MT [Mekanik Trombektomi]) öncesinde İV tPA (İntravenöz Doku Plazminojen Aktivatörü) eklenmesi (Köprüleme tedavisi), öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riskini yaklaşık iki katına çıkarır ($1) ve Malign Ödem riskini $2 düzeyine yükseltir."
+          /Adding IV tPA prior to thrombectomy \(Bridging\) doubles the predicted True sICH risk \(([^)]+)\) and elevates Malignant Edema risk to ([^%\s]+%)\.?/i,
+          "Mekanik trombektomi (MT) öncesinde İV tPA (İntravenöz Doku Plazminojen Aktivatörü) eklenmesi (Köprüleme tedavisi), öngörülen True sICH (Semptomatik İntrakraniyal Kanama) riskini yaklaşık iki katına çıkarır ($1) ve Malign Ödem riskini $2 düzeyine yükseltir."
         );
 
         out = out.replace(
           /Bypass systemic thrombolysis and proceed to Direct Thrombectomy if target vessel is accessible, with early neurosurgical standby\.?/i,
-          "Hedef damara endovasküler erişim uygunsa sistemik tromboliz uygulanmadan Doğrudan MT (Mekanik Trombektomi) işlemine geçilmesi ve erken nöroşirürji desteğinin hazır bulundurulması önerilir."
+          "Hedef damara endovasküler erişim uygunsa sistemik tromboliz uygulanmadan Doğrudan MT işlemine geçilmesi ve erken nöroşirürji hazırlığı önerilir."
         );
 
         out = out.replace(
           /Preserved blood-brain barrier integrity\.\s*Predicted True sICH remains low across all modalities \(([^)]+)\)\.\s*High probability of functional recovery \(([^)]+)\) with minimal iatrogenic bleeding hazard\.?/i,
-          "Kan-beyin bariyeri bütünlüğü korunmuştur. Öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riski tüm reperfüzyon modalitelerinde düşüktür ($1). İyatrojenik kanama riski minimal düzeyde olup fonksiyonel bağımsızlık / iyi sonlanım olasılığı ($2) yüksektir."
+          "Kan-beyin bariyeri bütünlüğü korunmuştur. Öngörülen True sICH (Semptomatik İntrakraniyal Kanama) riski tüm reperfüzyon modalitelerinde düşüktür ($1). İyatrojenik kanama riski minimal düzeyde olup fonksiyonel bağımsızlık / iyi sonlanım olasılığı ($2) yüksektir."
         );
 
         out = out.replace(
           /Predicted True sICH is ([^\s]+) under Bridging therapy but drops to ([^\s]+) with Direct MT alone\.\s*If endovascular suite is immediately available, tPA-sparing Direct MT minimizes hemorrhagic transformation while preserving recanalization benefit\.?/i,
-          "Öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riski Köprüleme tedavisinde $1 iken tek başına Doğrudan MT (Mekanik Trombektomi) ile $2 düzeyine inmektedir. Anjiyografi/endovasküler ünite hızla hazırsa, rekanalizasyon kazanımını korurken hemorajik transformasyonu en aza indirmek için İV tPA'sız (İntravenöz Doku Plazminojen Aktivatörü İçermeyen) Doğrudan MT tercih edilebilir."
+          "Öngörülen True sICH (Semptomatik İntrakraniyal Kanama) riski Köprüleme tedavisinde $1 iken tek başına Doğrudan MT ile $2 düzeyine inmektedir. Endovasküler ünite hızla hazırsa, rekanalizasyon kazanımını korurken hemorajik transformasyonu en aza indirmek için İV tPA'sız Doğrudan MT tercih edilebilir."
         );
 
         out = out.replace(
-          /\bvs\.\s*([^\s)]+)\s*Doğrudan MT \(Mekanik Trombektomi\) ile\b/gi,
-          "tek başına Doğrudan MT (Mekanik Trombektomi) ile $1'e kıyasla"
-        );
-        out = out.replace(
           /\bvs\.\s*([^\s)]+)\s*with Direct MT\b/gi,
-          "Doğrudan MT (Mekanik Trombektomi) ile $1'e kıyasla"
+          "Doğrudan MT ile $1'e kıyasla"
         );
         out = out.replace(
           /\bvs\.\s*Direct MT\b/gi,
-          "Doğrudan MT (Mekanik Trombektomi) uygulamasına kıyasla"
+          "Doğrudan MT uygulamasına kıyasla"
         );
         out = out.replace(
           /\bwith Direct MT alone\b/gi,
-          "tek başına Doğrudan MT (Mekanik Trombektomi) ile"
+          "tek başına Doğrudan MT ile"
         );
         out = out.replace(
           /\bwith Direct MT\b/gi,
-          "Doğrudan MT (Mekanik Trombektomi) ile"
+          "Doğrudan MT ile"
         );
 
         out = out.replace(
           /EXT\.\s*AUC\s*\(TRUE\s*SICH\)/gi,
-          "DIŞ AUC (Eğri Altındaki Alan · GERÇEK sICH [Semptomatik İntrakraniyal Kanama])"
+          "DIŞ AUC · TRUE sICH (Semptomatik İntrakraniyal Kanama)"
         );
         out = out.replace(
           /EXT\.\s*AUC\s*\(EDEMA\)/gi,
-          "DIŞ AUC (Eğri Altındaki Alan · MALİGN ÖDEM)"
+          "DIŞ AUC · MALİGN ÖDEM"
         );
         out = out.replace(/CAUSAL\s*E-VALUE/gi, "NEDENSEL E-DEĞERİ");
-        out = out.replace(
-          /IN-SILICO\s*RRR/gi,
-          "İN-SİLİKO RRR (Göreceli Risk Azalması)"
-        );
+        out = out.replace(/IN-SILICO\s*RRR/gi, "İN-SİLİKO RRR");
 
         return out;
       }
