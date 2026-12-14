@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>C.E.R.E.B.R.O. v1.0 | PACS-Adjudicated Stroke Decision Support</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -16,7 +15,6 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
-    <!-- HEADER / BRANDING (Blind-Review Compliant) -->
     <header class="gradient-header text-white shadow-xl border-b border-slate-700">
         <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -34,12 +32,12 @@
                         <i class="fa-solid fa-brain text-sky-400"></i> C.E.R.E.B.R.O.
                     </h1>
                     <p class="text-sky-200 font-medium text-sm sm:text-base mt-1">
-                        <span class="text-white font-bold">C</span>omprehensive 
-                        <span class="text-white font-bold">E</span>valuation of 
-                        <span class="text-white font-bold">R</span>isk for 
-                        <span class="text-white font-bold">E</span>dema and 
-                        <span class="text-white font-bold">B</span>leeding in 
-                        <span class="text-white font-bold">R</span>eperfused 
+                        <span class="text-white font-bold">C</span>omprehensive
+                        <span class="text-white font-bold">E</span>valuation of
+                        <span class="text-white font-bold">R</span>isk for
+                        <span class="text-white font-bold">E</span>dema and
+                        <span class="text-white font-bold">B</span>leeding in
+                        <span class="text-white font-bold">R</span>eperfused
                         <span class="text-white font-bold">O</span>utcomes
                     </p>
                 </div>
@@ -53,11 +51,9 @@
         </div>
     </header>
 
-    <!-- MAIN INTERACTIVE CONTAINER -->
     <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-grow">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-            <!-- LEFT COLUMN: PATIENT T0 ADMISSION INPUTS (5 Cols) -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                     <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
@@ -65,7 +61,6 @@
                     </h2>
 
                     <div class="space-y-5 mt-5">
-                        <!-- Age -->
                         <div>
                             <div class="flex justify-between items-center text-sm font-semibold text-slate-700">
                                 <label>Age (Years)</label>
@@ -74,7 +69,6 @@
                             <input type="range" id="input_age" min="30" max="95" value="70" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer mt-2" oninput="updateSimulation()">
                         </div>
 
-                        <!-- NIHSS -->
                         <div>
                             <div class="flex justify-between items-center text-sm font-semibold text-slate-700">
                                 <label>Admission NIHSS</label>
@@ -83,7 +77,6 @@
                             <input type="range" id="input_nihss" min="0" max="32" value="16" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer mt-2" oninput="updateSimulation()">
                         </div>
 
-                        <!-- Infarct Volume (T0) -->
                         <div>
                             <label class="block text-sm font-semibold text-slate-700 mb-2">Early Ischemic Core Volume (T0 Non-Contrast CT)</label>
                             <div class="grid grid-cols-3 gap-2">
@@ -93,7 +86,6 @@
                             </div>
                         </div>
 
-                        <!-- Blood Glucose -->
                         <div>
                             <div class="flex justify-between items-center text-sm font-semibold text-slate-700">
                                 <label>Admission Blood Glucose (mg/dL)</label>
@@ -102,7 +94,6 @@
                             <input type="range" id="input_glucose" min="70" max="350" value="165" step="5" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer mt-2" oninput="updateSimulation()">
                         </div>
 
-                        <!-- BAR_T0 (BUN/Albumin Ratio) -->
                         <div>
                             <div class="flex justify-between items-center text-sm font-semibold text-slate-700">
                                 <label class="flex items-center gap-1.5">
@@ -114,7 +105,6 @@
                             <input type="range" id="input_bar" min="1.5" max="15.0" value="5.6" step="0.1" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer mt-2" oninput="updateSimulation()">
                         </div>
 
-                        <!-- Consciousness & Clinical Factors -->
                         <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Admission Consciousness</label>
@@ -133,7 +123,6 @@
                             </div>
                         </div>
 
-                        <!-- Toggles -->
                         <div class="grid grid-cols-2 gap-2 text-xs pt-1">
                             <label class="flex items-center gap-2 text-slate-700 cursor-pointer">
                                 <input type="checkbox" id="chk_hipodan" onchange="updateSimulation()" class="rounded text-sky-600">
@@ -156,10 +145,8 @@
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: DIGITAL TWIN SIMULATION ACROSS 4 PARALLEL WORLDS (7 Cols) -->
             <div class="lg:col-span-7 space-y-6">
 
-                <!-- MAIN VERDICT & DE-ESCALATION CARD -->
                 <div id="verdict_card" class="rounded-2xl p-6 border shadow-sm transition-all duration-300 bg-white border-slate-200">
                     <div class="flex items-start justify-between">
                         <div>
@@ -173,21 +160,19 @@
                     <p id="verdict_desc" class="text-sm text-slate-600 mt-2">Adjust admission parameters on the left to simulate PACS-verified sICH and malignant edema risks across 4 treatment modalities.</p>
                 </div>
 
-                <!-- 4 COUNTERFACTUAL UNIVERSES DISPLAY -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                             <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-code-compare text-sky-600"></i> Counterfactual Reperfusion Scenarios
                             </h2>
-                            <p class="text-xs text-slate-500 mt-0.5">PACS-adjudicated True sICH (ECASS PH1/PH2 + Deterioration) & Malignant Edema (Midline Shift)</p>
+                            <p class="text-xs text-slate-500 mt-0.5">PACS-adjudicated True sICH (ECASS PH1/PH2 + Deterioration) &amp; Malignant Edema (Midline Shift)</p>
                         </div>
                         <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">Brier: 0.0337</span>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
 
-                        <!-- SCENARIO 1: CONSERVATIVE -->
                         <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 hover:bg-slate-50 transition">
                             <div class="flex justify-between items-center">
                                 <span class="font-bold text-slate-800 text-sm">1. Conservative Management</span>
@@ -215,7 +200,6 @@
                             </div>
                         </div>
 
-                        <!-- SCENARIO 2: IV tPA ALONE -->
                         <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 hover:bg-slate-50 transition">
                             <div class="flex justify-between items-center">
                                 <span class="font-bold text-slate-800 text-sm">2. IV tPA Alone</span>
@@ -243,7 +227,6 @@
                             </div>
                         </div>
 
-                        <!-- SCENARIO 3: DIRECT THROMBECTOMY -->
                         <div class="rounded-xl border-2 border-emerald-200 p-4 bg-emerald-50/20 hover:bg-emerald-50/40 transition">
                             <div class="flex justify-between items-center">
                                 <span class="font-bold text-slate-900 text-sm">3. Direct Thrombectomy (MT)</span>
@@ -271,7 +254,6 @@
                             </div>
                         </div>
 
-                        <!-- SCENARIO 4: BRIDGING (IV tPA + MT) -->
                         <div id="card_s4" class="rounded-xl border-2 border-red-200 p-4 bg-red-50/30 hover:bg-red-50/50 transition">
                             <div class="flex justify-between items-center">
                                 <span class="font-bold text-slate-900 text-sm">4. Bridging (IV tPA + MT)</span>
@@ -302,7 +284,6 @@
                     </div>
                 </div>
 
-                <!-- SCIENTIFIC METRIC FOOTER -->
                 <div class="grid grid-cols-4 gap-3 text-center text-xs">
                     <div class="bg-white p-3 rounded-xl border border-slate-200">
                         <div class="text-slate-400 font-semibold uppercase text-[10px]">Ext. AUC (True sICH)</div>
@@ -326,15 +307,13 @@
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 text-center">
-        <p class="font-medium">C.E.R.E.B.R.O. v1.0 — Physiologically-Constrained ML & Counterfactual Stroke Decision Support System</p>
-        <p class="text-slate-500 mt-1">PACS-Adjudicated ECASS/Heidelberg Endpoints (n=2,861). TRIPOD+AI & PROBAST Compliant Investigational Tool.</p>
+        <p class="font-medium">C.E.R.E.B.R.O. v1.0 — Physiologically-Constrained ML &amp; Counterfactual Stroke Decision Support System</p>
+        <p class="text-slate-500 mt-1">PACS-Adjudicated ECASS/Heidelberg Endpoints (n=2,861). TRIPOD+AI &amp; PROBAST Compliant Investigational Tool.</p>
     </footer>
 
-    <!-- INTERACTIVE SIMULATION MATHEMATICS (PACS-CALIBRATED MONOTONIC SURROGATE) -->
     <script>
-        let selectedVolume = 2; // Default Medium
+        let selectedVolume = 2;
 
         function updateVolumeLabels(territory) {
             if (territory === 1) {
@@ -350,9 +329,9 @@
 
         function setVolume(vol) {
             selectedVolume = vol;
-            for(let i=1; i<=3; i++) {
+            for (let i = 1; i <= 3; i++) {
                 const btn = document.getElementById(`btn_vol_${i}`);
-                if(i === vol) {
+                if (i === vol) {
                     btn.className = "vol-btn py-2 text-xs font-semibold rounded-lg border border-sky-600 bg-sky-50 text-sky-700 transition";
                 } else {
                     btn.className = "vol-btn py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition";
@@ -384,7 +363,6 @@
             document.getElementById('val_glucose').innerText = glucose;
             document.getElementById('val_bar').innerText = bar.toFixed(1);
 
-            // PACS-Adjudicated True sICH Monotonic Logit Core (Trained Betas: Intercept -5.76, Vol_Med +0.73, Vol_Lrg +1.58, NIHSS +0.08)
             let sich_base = -5.76
                 + ((age - 65) / 10.0) * 0.16
                 + (nihss) * 0.081
@@ -398,7 +376,6 @@
                 + (ht * 0.15)
                 + (dm * 0.28);
 
-            // Any Radiologic HT (HI1-PH2) Logit Core
             let anyht_base = -5.23
                 + ((age - 65) / 10.0) * 0.16
                 + (nihss) * 0.075
@@ -408,7 +385,6 @@
                 + (bilinc >= 2 ? 0.22 : 0.0)
                 + (pvh * 0.20) + (af * 0.15) + (dm * 0.15);
 
-            // Unified Malignant Brain Edema / Shift Logit Core (Trained Betas: Intercept -5.42, Vol_Med +0.63, Vol_Lrg +2.19, NIHSS +0.116)
             let edema_base = -5.42
                 + (nihss) * 0.116
                 + (selectedVolume === 3 ? 2.19 : (selectedVolume === 2 ? 0.63 : 0.0))
@@ -418,20 +394,16 @@
                 + (territory === 1 ? 0.25 : 0.0)
                 + (pvh * 0.18) + (af * 0.14) + (dm * 0.13);
 
-            // PACS-Verified Modality Multipliers:
-            // True sICH Betas: Conservative (0), IV tPA (+1.45), Direct MT (+1.53), Bridging (+2.30)
             const s1_sich = Math.min(95, Math.max(0.3, sigmoid(sich_base) * 100));
             const s2_sich = Math.min(95, Math.max(0.8, sigmoid(sich_base + 1.45) * 100));
             const s3_sich = Math.min(95, Math.max(1.2, sigmoid(sich_base + 1.53) * 100));
             const s4_sich = Math.min(95, Math.max(2.0, sigmoid(sich_base + 2.30) * 100));
 
-            // Any Radiologic HT Betas: Conservative (0), IV tPA (+2.03), Direct MT (+2.25), Bridging (+2.77)
             const s1_ht = Math.min(98, Math.max(s1_sich + 0.3, sigmoid(anyht_base) * 100));
             const s2_ht = Math.min(98, Math.max(s2_sich + 2.5, sigmoid(anyht_base + 2.03) * 100));
             const s3_ht = Math.min(98, Math.max(s3_sich + 5.0, sigmoid(anyht_base + 2.25) * 100));
             const s4_ht = Math.min(98, Math.max(s4_sich + 7.0, sigmoid(anyht_base + 2.77) * 100));
 
-            // Unified Edema Betas: Conservative (0), IV tPA (+1.10), Direct MT (+1.28), Bridging (+1.63)
             const s1_edema = Math.min(95, Math.max(0.5, sigmoid(edema_base) * 100));
             const s2_edema = Math.min(95, Math.max(1.2, sigmoid(edema_base + 1.10) * 100));
             const s3_edema = Math.min(95, Math.max(1.8, sigmoid(edema_base + 1.28) * 100));
@@ -439,7 +411,7 @@
 
             const updateBar = (valId, subId, barId, val, htVal, color) => {
                 document.getElementById(valId).innerText = val.toFixed(1) + '%';
-                if(subId) document.getElementById(subId).innerText = `(Any HT: ${htVal.toFixed(0)}%)`;
+                if (subId) document.getElementById(subId).innerText = `(Any HT: ${htVal.toFixed(0)}%)`;
                 const el = document.getElementById(barId);
                 el.style.width = Math.min(100, val * 1.8) + '%';
                 el.className = `h-2 rounded-full transition-all duration-500 ${color}`;
@@ -457,7 +429,6 @@
             updateBar('s3_edema_val', null, 's3_edema_bar', s3_edema, 0, 'bg-blue-600');
             updateBar('s4_edema_val', null, 's4_edema_bar', s4_edema, 0, 'bg-indigo-600');
 
-            // Clinical Verdict Generator (Calibrated to PACS True sICH Cut-offs: <4.5% Green, 4.5-18% Yellow, >=18% Red)
             const vCard = document.getElementById('verdict_card');
             const vBadge = document.getElementById('verdict_badge');
             const vTitle = document.getElementById('verdict_title');
@@ -493,5 +464,74 @@
 
         window.onload = () => updateSimulation();
     </script>
-</body>
-</html>
+
+    <script>
+    (function () {
+      function injectShakeStyle() {
+        if (document.getElementById("cerebro-shake-style")) return;
+        const style = document.createElement("style");
+        style.id = "cerebro-shake-style";
+        style.textContent = `
+          @keyframes cerebroShakeRed {
+            0%, 100% {
+              transform: translateX(0);
+              border-color: #dc2626;
+              box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+            }
+            20% {
+              transform: translateX(-6px);
+              border-color: #dc2626;
+              box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+            }
+            40% {
+              transform: translateX(6px);
+              border-color: #dc2626;
+              box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+            }
+            60% {
+              transform: translateX(-4px);
+              border-color: #dc2626;
+              box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+            }
+            80% {
+              transform: translateX(4px);
+              border-color: #dc2626;
+              box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+            }
+          }
+
+          .cerebro-num-invalid {
+            animation: cerebroShakeRed 0.42s ease-in-out;
+            border-color: #dc2626 !important;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25) !important;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function triggerInvalidAnimation(el) {
+        el.classList.remove("cerebro-num-invalid");
+        void el.offsetWidth;
+        el.classList.add("cerebro-num-invalid");
+
+        clearTimeout(el._shakeTimer);
+        el._shakeTimer = setTimeout(() => {
+          el.classList.remove("cerebro-num-invalid");
+        }, 450);
+      }
+
+      function attachNumberInputs() {
+        injectShakeStyle();
+        const sliders = document.querySelectorAll('input[type="range"]');
+
+        sliders.forEach((slider) => {
+          if (slider.dataset.hasNumberBox === "true") return;
+          slider.dataset.hasNumberBox = "true";
+
+          const numInput = document.createElement("input");
+          numInput.type = "number";
+          numInput.inputMode = "decimal";
+
+          const hasMin = slider.min !== "" && !Number.isNaN(parseFloat(slider.min));
+          const hasMax = slider.max !== "" && !Number.isNaN(parseFloat(slider.max));
+          const minVal = hasMin
