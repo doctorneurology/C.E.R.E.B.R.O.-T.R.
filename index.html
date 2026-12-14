@@ -715,13 +715,18 @@
         );
 
         out = out.replace(
-          /Adding IV tPA prior to thrombectomy \(Bridging\) doubles the predicted True sICH risk \(([^)]+)\) and elevates Malignant Edema risk to ([^.]+)\.\s*Bypass systemic thrombolysis and proceed to Direct Thrombectomy if target vessel is accessible, with early neurosurgical standby\.?/i,
-          "Mekanik trombektomi (MT [Mekanik Trombektomi]) öncesi İV tPA (İntravenöz Doku Plazminojen Aktivatörü) uygulanması (Köprüleme tedavisi), öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riskini yaklaşık iki katına çıkarır ($1) ve Malign Ödem riskini $2 düzeyine yükseltir. Hedef damara endovasküler erişim uygunsa sistemik trombolizi atlayarak Doğrudan MT (Mekanik Trombektomi) uygulamasına geçilmesi ve erken nöroşirürji desteğinin hazır bulundurulması önerilir."
+          /Adding IV tPA prior to thrombectomy \(Bridging\) doubles the predicted True sICH risk \(([^)]+)\) and elevates Malignant Edema risk to ([^.]+)\./i,
+          "Mekanik trombektomi (MT [Mekanik Trombektomi]) öncesinde İV tPA (İntravenöz Doku Plazminojen Aktivatörü) eklenmesi (Köprüleme tedavisi), öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riskini yaklaşık iki katına çıkarır ($1) ve Malign Ödem riskini $2 düzeyine yükseltir."
+        );
+
+        out = out.replace(
+          /Bypass systemic thrombolysis and proceed to Direct Thrombectomy if target vessel is accessible, with early neurosurgical standby\.?/i,
+          "Hedef damara endovasküler erişim uygunsa sistemik tromboliz uygulanmadan Doğrudan MT (Mekanik Trombektomi) işlemine geçilmesi ve erken nöroşirürji desteğinin hazır bulundurulması önerilir."
         );
 
         out = out.replace(
           /Preserved blood-brain barrier integrity\.\s*Predicted True sICH remains low across all modalities \(([^)]+)\)\.\s*High probability of functional recovery \(([^)]+)\) with minimal iatrogenic bleeding hazard\.?/i,
-          "Kan-beyin bariyeri bütünlüğü korunmuştur. Öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riski tüm tedavi modalitelerinde düşüktür ($1). İyatrojenik kanama riski minimal düzeyde olup fonksiyonel bağımsızlık olasılığı ($2) yüksektir."
+          "Kan-beyin bariyeri bütünlüğü korunmuştur. Öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riski tüm reperfüzyon modalitelerinde düşüktür ($1). İyatrojenik kanama riski minimal düzeyde olup fonksiyonel bağımsızlık / iyi sonlanım olasılığı ($2) yüksektir."
         );
 
         out = out.replace(
@@ -729,9 +734,26 @@
           "Öngörülen Gerçek sICH (Semptomatik İntrakraniyal Kanama) riski Köprüleme tedavisinde $1 iken tek başına Doğrudan MT (Mekanik Trombektomi) ile $2 düzeyine inmektedir. Anjiyografi/endovasküler ünite hızla hazırsa, rekanalizasyon kazanımını korurken hemorajik transformasyonu en aza indirmek için İV tPA'sız (İntravenöz Doku Plazminojen Aktivatörü İçermeyen) Doğrudan MT tercih edilebilir."
         );
 
-        out = out.replace(/\bvs\.\s*Direct MT\b/gi, "Doğrudan MT (Mekanik Trombektomi) uygulamasına kıyasla");
-        out = out.replace(/\bwith Direct MT alone\b/gi, "tek başına Doğrudan MT (Mekanik Trombektomi) ile");
-        out = out.replace(/\bwith Direct MT\b/gi, "Doğrudan MT (Mekanik Trombektomi) ile");
+        out = out.replace(
+          /\bvs\.\s*([^\s)]+)\s*Doğrudan MT \(Mekanik Trombektomi\) ile\b/gi,
+          "tek başına Doğrudan MT (Mekanik Trombektomi) ile $1'e kıyasla"
+        );
+        out = out.replace(
+          /\bvs\.\s*([^\s)]+)\s*with Direct MT\b/gi,
+          "Doğrudan MT (Mekanik Trombektomi) ile $1'e kıyasla"
+        );
+        out = out.replace(
+          /\bvs\.\s*Direct MT\b/gi,
+          "Doğrudan MT (Mekanik Trombektomi) uygulamasına kıyasla"
+        );
+        out = out.replace(
+          /\bwith Direct MT alone\b/gi,
+          "tek başına Doğrudan MT (Mekanik Trombektomi) ile"
+        );
+        out = out.replace(
+          /\bwith Direct MT\b/gi,
+          "Doğrudan MT (Mekanik Trombektomi) ile"
+        );
 
         out = out.replace(
           /EXT\.\s*AUC\s*\(TRUE\s*SICH\)/gi,
